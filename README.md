@@ -20,7 +20,7 @@ Sisteme sızan zararlı yazılımların (Trojan, RAT, Ransomware), yetkisiz kull
 ### 🚀 Kullanım
 Projeyi klonlayın ve çalıştırın:
 ```bash
-git clone https://github.com/kullanici-adi/Honeyfile-Trap-Watcher.git
+git clone https://github.com/wraith0707/Honeyfile-Trap-Watcher.git
 cd Honeyfile-Trap-Watcher
 python main.py
 ```
