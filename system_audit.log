@@ -1,0 +1,6 @@
+2026-08-24 22:15:01 INFO System booted successfully.
+2026-08-24 22:15:10 INFO User 'baran' logged in from 192.168.1.10.
+2026-08-24 22:18:22 INFO Process 'chrome.exe' started by User 'baran'.
+2026-08-24 22:21:05 WARN Unknown USB device attached to Port 2.
+2026-08-24 22:21:12 ALERT Unauthorized read access detected on file: passwords.txt by Process 'cmd.exe'
+2026-08-24 22:25:00 INFO Scheduled system backup completed.
