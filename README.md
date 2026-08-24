@@ -1,76 +1,56 @@
-# 🪤 Honeyfile Trap Watcher / Bal Tuzağı İzleyici
+# 🪤 Honeyfile Trap Watcher (Canary File Detection)
 
-[English](#english) | [Türkçe](#türkçe)
+![Python Version](https://img.shields.io/badge/python-3.x-blue.svg) 
+![Category](https://img.shields.io/badge/category-Blue%20Team-green.svg) 
+![Security](https://img.shields.io/badge/technique-Deception%20Technology-red.svg)
 
 ---
 
-## English
+## 🇹🇷 Türkçe Açıklama
 
-### 📌 Overview
-**Honeyfile Trap Watcher** is a lightweight Python-based log monitoring tool designed for cyber defense and threat detection. It scans system logs for unauthorized access to decoy files (honeyfiles / canary files) like `passwords.txt`. If an intruder or malware (RAT, Trojan, etc.) accesses the trap file, the script triggers an immediate critical security alarm.
+**Honeyfile Trap Watcher**, siber güvenlikte aktif savunma (**Deception Technology**) yöntemlerinden biri olan **Honeyfile (Tuzak Dosya / Canary File)** tekniğini uygulayan hafif (lightweight) bir Python otomasyon aracıdır.
 
-### ✨ Key Features
-* **Case-Insensitive Detection:** Captures file accesses regardless of uppercase or lowercase letters (e.g., `PASSWORDS.TXT`, `Passwords.txt`).
-* **Memory Efficient:** Processes log files line-by-line using Python generators, ensuring low memory usage even for huge log files.
-* **Resilient File Handling:** Uses `errors="ignore"` encoding handling to prevent crashes from corrupted log characters or non-UTF8 strings.
-* **Immediate Alerting:** Halts on the first detected incident to provide instant feedback for Security Operations Center (SOC) analysts or automated playbooks.
+Sisteme sızan zararlı yazılımların (Trojan, RAT, Ransomware), yetkisiz kullanıcıların veya izinsiz takılan USB cihazlarının bilgi toplama (reconnaissance) aşamasında ilk hedef alacağı sahte `passwords.txt` dosyasına erişim sağlandığında, sistem loglarını analiz ederek durumu anında tespit eder ve SOC analistine alarm üretir.
 
-### 🚀 Getting Started
+### 🛠️ Çalışma Mantığı
+1. **Tuzak Konuşlandırma:** Sistem içerisinde saldırganların ilk hedef alacağı sahte bir `passwords.txt` dosyası bırakılır.
+2. **Log Analizi:** Script, `system_audit.log` dosyasını satır satır tarar ve `case-insensitive` (büyük/küçük harf duyarsız) arama yapar.
+3. **Erken Uyarı & Tespit:** Log satırlarında tuzak dosyanın adı geçtiği an tespit yapılarak kritikal seviyede olay müdahale alarmı basılır.
 
-#### Prerequisites
-* Python 3.6 or higher installed on your system.
-
-#### Usage
-1. Clone or download the repository:
-   ```bash
-   git clone https://github.com/your-username/honeyfile-trap-watcher.git
-   cd honeyfile-trap-watcher
-   ```
-2. Ensure your target log file (`system_audit.log`) is in the same directory (or update the `log_dosyasi` variable path in the script).
-3. Run the script:
-   ```bash
-   python main.py
-   ```
-
-### ⚙️ Configuration
-You can easily modify the script variables to fit your environment:
-```python
-log_dosyasi = "system_audit.log"  # Path to your log file
-tuzak_dosya = "passwords.txt"     # Name of your decoy honeyfile
+### 🚀 Kullanım
+Projeyi klonlayın ve çalıştırın:
+```bash
+git clone https://github.com/kullanici-adi/Honeyfile-Trap-Watcher.git
+cd Honeyfile-Trap-Watcher
+python main.py
 ```
 
 ---
 
-## Türkçe
+## 🇬🇧 English Description
 
-### 📌 Genel Bakış
-**Honeyfile Trap Watcher**, siber savunma ve tehdit tespiti için tasarlanmış hafif sıklet bir Python log izleme aracıdır. Sistem loglarını tarayarak `passwords.txt` gibi sahte tuzak dosyalara (honeyfile / canar dosya) yapılan yetkisiz erişimleri tespit eder. Saldırgan veya zararlı yazılım (RAT, Trojan vb.) tuzağa düştüğünde anında kritik güvenlik alarmı üretir.
+**Honeyfile Trap Watcher** is a lightweight Python automation tool that implements the **Honeyfile (Canary File)** technique, an active defense method (**Deception Technology**) in cybersecurity.
 
-### ✨ Öne Çıkan Özellikler
-* **Büyük/Küçük Harf Duyarsızlık:** Dosya erişimlerini büyük/küçük harf fark etmeksizin yakalar (Örn: `PASSWORDS.TXT`, `Passwords.txt`).
-* **Düşük Bellek Kullanımı:** Log dosyalarını satır satır işleyerek büyük boyutlu dosyalarda bile sistemi yormaz.
-* **Hata Toleranslı Dosya Okuma:** `errors="ignore"` parametresi sayesinde bozuk karakterli log satırlarında programın çökmesini engeller.
-* **Hızlı Alarm Üretimi:** İlk şüpheli tespitte durarak SOC analistlerine veya otomatik müdahale mekanizmalarına anında bildirim sağlar.
+When malware (Trojan, RAT, Ransomware), unauthorized users, or rogue USB devices attempt to access the fake `passwords.txt` file during their reconnaissance stage, this script analyzes the system audit logs with case-insensitive matching, detects the unauthorized access instantly, and triggers a critical incident response alert for SOC analysts.
 
-### 🚀 Başlangıç
+### 🛠️ How It Works
+1. **Deploying the Trap:** A fake `passwords.txt` file is placed in the system as bait.
+2. **Log Analysis:** The script scans the `system_audit.log` line by line using case-insensitive comparison.
+3. **Early Detection & Alerting:** The moment the canary file name appears in the log entries, a critical incident alert is raised.
 
-#### Gereksinimler
-* Sisteminizde yüklü Python 3.6 veya üzeri bir sürüm.
+### 🚀 Usage
+Clone the repository and run:
+```bash
+git clone https://github.com/your-username/Honeyfile-Trap-Watcher.git
+cd Honeyfile-Trap-Watcher
+python main.py
+```
 
-#### Kullanım
-1. Projeyi klonlayın veya indirin:
-   ```bash
-   git clone https://github.com/kullanici-adi/honeyfile-trap-watcher.git
-   cd honeyfile-trap-watcher
-   ```
-2. Hedef log dosyanızın (`system_audit.log`) aynı dizinde olduğundan emin olun (veya koddaki `log_dosyasi` değişkenine tam yolu verin).
-3. Scripti çalıştırın:
-   ```bash
-   python main.py
-   ```
+---
 
-### ⚙️ Yapılandırma
-Betik içerisindeki değişkenleri kendi ortamınıza göre kolayca düzenleyebilirsiniz:
-```python
-log_dosyasi = "system_audit.log"  # İzlenecek log dosyasının yolu
-tuzak_dosya = "passwords.txt"     # Tuzak (honeyfile) dosya adı
+## 📁 Repository Structure / Repo Yapısı
+
+* **`main.py`**: The core detection script / Ana tespit betiği.
+* **`passwords.txt`**: The trap (honeyfile) used as bait / Yem olarak kullanılan tuzak dosya.
+* **`system_audit.log`**: Simulated audit log file containing suspicious activity / Şüpheli erişim kaydı içeren simüle log dosyası.
+* **`README.md`**: Project documentation / Proje dokümantasyonu.
