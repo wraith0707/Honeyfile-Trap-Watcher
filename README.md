@@ -41,7 +41,7 @@ When malware (Trojan, RAT, Ransomware), unauthorized users, or rogue USB devices
 ### 🚀 Usage
 Clone the repository and run:
 ```bash
-git clone https://github.com/your-username/Honeyfile-Trap-Watcher.git
+git clone https://github.com/wraith0707/Honeyfile-Trap-Watcher.git
 cd Honeyfile-Trap-Watcher
 python main.py
 ```
